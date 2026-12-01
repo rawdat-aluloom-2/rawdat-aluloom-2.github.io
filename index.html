@@ -532,7 +532,7 @@ body.lock #rsw,body.lock #rsm{display:none}
 
 <footer>
   <p class="m">معًا نصنع بيئة مدرسية صادقة، ونزرع قيمًا تبقى آثارها في المستقبل.</p>
-  <div class="names"><div><small>الموجهة الطلابية</small><strong>أمل البدر</strong><strong>نوف المحارفي</strong></div><div><small>مديرة المدرسة</small><strong>عبير المحارفي</strong></div></div>
+  <div class="names"><div><small>الموجهة الطلابية</small><strong>أمل البدر</strong></div><div><small>مديرة المدرسة</small><strong>عبير المحارفي</strong></div></div>
 </footer>
 </div>
 
@@ -739,7 +739,7 @@ function hopTo(el){
   });
 }
 addEventListener("resize",function(){layoutMap()});
-if(done.length>=8)hopAt=S.length;hopInit();padUpd();layoutMap();$("padgo").onclick=function(){if(launched)openGame()};
+if(done.length>=8)hopAt=S.length;hopInit();if(launched&&hopEl)hopEl.style.visibility="hidden";padUpd();layoutMap();$("padgo").onclick=function(){if(launched)openGame()};
 if(done.length>=8&&!launched)setTimeout(function(){if(!$("reader").classList.contains("on"))padLaunch()},1400);
 setTimeout(layoutMap,400);try{document.fonts.ready.then(layoutMap)}catch(e){}
 
@@ -1107,7 +1107,7 @@ function drawCert(name,gen){var gx=gen||G;function gg(a,b){return gx=="f"?b:a}
     var tt=st(K+"ttl");if(own("title")&&tt!==null&&tt!==""){c.fillStyle="#2178B5";c.font="800 42px "+F;c.fillText("بلقب: "+TT[tt][gx=="f"?1:0],W/2,768)}
     c.fillStyle=NV;c.font="700 36px "+F;c.fillText(gg("تقديرًا لإنهائه رحلة الكواكب الثمانية، وتعلّمه قيمة الصدق","تقديرًا لإنهائها رحلة الكواكب الثمانية، وتعلّمها قيمة الصدق"),W/2,830);
     c.fillStyle="#2178B5";c.font="800 38px "+F;c.fillText("نقول الحقيقة، ونعترف بأخطائنا، ونفي بوعودنا",W/2,888);
-    c.fillStyle=NV;c.font="700 30px "+F;c.fillText("الموجهة الطلابية",420,950);c.font="900 36px "+F;c.fillText("أمل البدر",420,998);c.fillText("نوف المحارفي",420,1044);
+    c.fillStyle=NV;c.font="700 30px "+F;c.fillText("الموجهة الطلابية",420,950);c.font="900 36px "+F;c.fillText("أمل البدر",420,998);
     c.font="700 30px "+F;c.fillText("مديرة المدرسة",W-420,950);c.font="900 36px "+F;c.fillText("عبير المحارفي",W-420,998);
     gdStar(c,W/2,978,36,0,"#F6C945");
     var d="";try{d=new Date(CERT&&CERT.d||Date.now()).toLocaleDateString("ar-SA-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
