@@ -480,7 +480,6 @@ body.lock #rsw,body.lock #rsm{display:none}
 <div id="mnbd"></div>
 <aside id="mnd" aria-label="القائمة"><div class="mh"><b>القائمة</b><button class="mx" id="mnx" type="button" aria-label="إغلاق">✕</button></div>
 <button class="mi" id="mchg" type="button"><span class="mv" id="mva"></span><span>تغيير الصيغة<small id="mcur"></small></span></button>
-<button class="mi dg" id="mrst" type="button"><span class="mv"><img data-b="heart" alt=""></span><span id="mrt">البدء من جديد<small>يمسح تقدمك وعملاتك</small></span></button>
 <a class="mi" href="https://rawdat-aluloom.github.io/"><span class="mv"><img data-b="star" alt=""></span><span>العدد الأول<small>العودة إلى العدد السابق</small></span></a>
 </aside>
 <!-- cover with gender choice -->
@@ -667,7 +666,7 @@ function paint(pop){
   $("ct").classList.toggle("lk",!open);$("cts").textContent=open?"افتحها":"مغلقة";$("cti").src=open?BI.seal:BI.lock;
   roads();$("map").classList.toggle("done",n>=8);
   $("cap").textContent=n>=8?"اكتملت الرحلة، والصاروخ جاهز للإقلاع":n==0?"اضغط على كوكب لتبدأ الرحلة":"زرتم "+ar(n)+" من ٨ كواكب";
-  $("me").innerHTML=G?'أنت: '+(G=="f"?"طالبة":"طالب")+' <button type="button" id="chg">تغيير</button><button type="button" id="rst" class="rs">البدء من جديد</button>':"";
+  $("me").innerHTML=G?'أنت: '+(G=="f"?"طالبة":"طالب")+' <button type="button" id="chg">تغيير</button>':"";
   var c=$("chg");if(c)c.onclick=function(){st(K+"g","");location.reload()};
   var r=$("rst");if(r){var rt=0;r.onclick=function(){
     if(!r.classList.contains("sure")){r.classList.add("sure");r.textContent="اضغط مرة أخرى للتأكيد";clearTimeout(rt);rt=setTimeout(function(){r.classList.remove("sure");r.textContent="البدء من جديد"},3500);return}
@@ -784,10 +783,6 @@ function mo(o){$("mnd").classList.toggle("on",o);$("mnbd").classList.toggle("on"
 $("mnb").onclick=function(){mo(true)};$("mnx").onclick=$("mnbd").onclick=function(){mo(false)};
 document.addEventListener("keydown",function(e){if(e.key=="Escape")mo(false)});
 $("mchg").onclick=function(){st(K+"g","");location.reload()};
-(function(){var r=$("mrst"),t=0,h=$("mrt").innerHTML;r.onclick=function(){
-  if(!r.classList.contains("sure")){r.classList.add("sure");$("mrt").innerHTML='اضغط مرة أخرى للتأكيد<small>سيُمسح كل شيء</small>';clearTimeout(t);t=setTimeout(function(){r.classList.remove("sure");$("mrt").innerHTML=h},3500);return}
-  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(K)===0)localStorage.removeItem(k)})}catch(e){}
-  location.reload()}})();
 function menuUI(){$("mcur").textContent="الحالية: "+(G=="f"?"طالبة":"طالب");$("mva").innerHTML=(IM.av_m&&IM.av_f)?'<img src="'+(G=="f"?IM.av_f:IM.av_m)+'" alt="">':""}
 
 /* ---------- reader ---------- */
