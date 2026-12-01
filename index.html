@@ -146,13 +146,14 @@ header .val b{color:var(--em)}
 .h.seen::after{content:"";position:absolute;top:8px;right:20px;width:28px;height:28px;border-radius:50%;background:var(--em) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 0 0 3px #fff}
 .h.pop .pl{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:none}}
-#cap{text-align:center;font-weight:800;color:var(--em);font-size:14.5px;margin:12px 6px 0;min-height:24px}
+#cap{text-align:center;font-weight:800;color:var(--em);font-size:14.5px;margin:6px 6px 0;min-height:24px}
 
 /* game banner */
 .gmb{margin:26px 0 0;padding:16px;border-radius:22px;background:#fff;box-shadow:0 8px 24px #25246f14,inset 0 0 0 2px #7CC8EC88;display:flex;align-items:center;gap:14px}
 .gmb .gi{flex:0 0 58px;height:58px}.gmb .gi img{width:100%;height:100%;object-fit:contain}
 .gmb .gt{flex:1;min-width:0}.gmb .gt b{display:block;font-size:18px;line-height:1.3}.gmb .gt small{font-weight:700;font-size:14px;color:#4b4b72}
 .gmb .bt{min-width:0;padding:9px 20px;font-size:16px}
+.gmb.lk{opacity:.55;filter:grayscale(.6)}.gmb.lk .bt{background:#9aa3b8!important;box-shadow:none!important;pointer-events:none;cursor:default}
 .shr{margin:22px 0 0;padding:16px;text-align:center;border-radius:22px;border:2px dashed #2178B566;background:#ffffffaa}
 .shr p{margin:0 0 10px;font-weight:800;font-size:16px}
 .shr a,.shr button{display:inline-block;margin:4px;border:0;border-radius:14px;padding:9px 20px;font-weight:800;font-size:15.5px;text-decoration:none;color:#fff;background:var(--em)}
@@ -665,7 +666,7 @@ function paint(pop){
   var open=n>=8&&won;
   $("ct").classList.toggle("lk",!open);$("cts").textContent=open?"افتحها":"مغلقة";$("cti").src=open?BI.seal:BI.lock;
   roads();$("map").classList.toggle("done",n>=8);
-  $("cap").textContent=n>=8?"اكتملت الرحلة، والصاروخ جاهز للإقلاع":n==0?"اضغط على كوكب لتبدأ الرحلة":"زرتم "+ar(n)+" من ٨ كواكب";
+  $("cap").textContent=n>=8?"":n==0?"اضغط على كوكب لتبدأ الرحلة":"زرتم "+ar(n)+" من ٨ كواكب";
   $("me").innerHTML=G?'أنت: '+(G=="f"?"طالبة":"طالب")+' <button type="button" id="chg">تغيير</button>':"";
   var c=$("chg");if(c)c.onclick=function(){st(K+"g","");location.reload()};
   var r=$("rst");if(r){var rt=0;r.onclick=function(){
@@ -682,7 +683,7 @@ function layoutMap(){
   CP=[];QA(".h").forEach(function(b,i){var x=W*xs[i%2],y=top+Math.floor(i/2)*R;b.style.left=x+"px";b.style.top=y+"px";CP.push({x:x,y:y+82})});
   var padT=top+rows*R-6,P={x:W/2,y:padT+54};
   var pd=$("pad");pd.style.left=P.x+"px";pd.style.top=padT+"px";
-  MH=padT+250;$("map").style.height=MH+"px";
+  MH=padT+110;$("map").style.height=MH+"px";
   var rt=$("route");rt.setAttribute("width",W);rt.setAttribute("height",MH);rt.setAttribute("viewBox","0 0 "+W+" "+MH);
   var h='<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="'+MH+'"><stop offset="0" stop-color="#9BDCF7"/><stop offset=".5" stop-color="#3FA9D4"/><stop offset="1" stop-color="#2178B5"/></linearGradient></defs>';SEG=[];
   for(var k=0;k<n;k++){var a=CP[k],b=k<n-1?CP[k+1]:P,d;
@@ -716,7 +717,7 @@ function padLaunch(){
     if(k<1)requestAnimationFrame(f);else{hopEl.classList.remove("sh");hopBusy=false;toLaunch()}
   })(t0);
 }
-function padUpd(){var r=done.length>=8;$("pad").classList.toggle("ready",r);$("padgo").textContent=r?"أقلع إلى اللعبة":"تفتح بعد الكواكب الثمانية";$("padgo").style.display=launched?"none":"";$("gmo").textContent=st(K+"pl")?"العب مجددًا":"العب الآن"}
+function padUpd(){var r=done.length>=8;$("pad").classList.toggle("ready",r);$("padgo").textContent=r?"الصاروخ يستعد للإقلاع...":"تفتح بعد الكواكب الثمانية";$("padgo").style.display=launched?"none":"";$("gmo").textContent=st(K+"pl")?"العب مجددًا":"العب الآن";var gb=document.querySelector(".gmb");if(gb)gb.classList.toggle("lk",!launched);$("gmo").disabled=!launched}
 function hopTo(el){
   var idx=typeof el==="number"?el:QA(".h").indexOf(el);el=idx>=S.length?$("pad"):QA(".h")[idx];
   return new Promise(function(res){
@@ -738,7 +739,8 @@ function hopTo(el){
   });
 }
 addEventListener("resize",function(){layoutMap()});
-if(done.length>=8)hopAt=S.length;hopInit();padUpd();layoutMap();$("padgo").onclick=function(){if(done.length<8)return;launched?openGame():padLaunch()};
+if(done.length>=8)hopAt=S.length;hopInit();padUpd();layoutMap();$("padgo").onclick=function(){if(launched)openGame()};
+if(done.length>=8&&!launched)setTimeout(function(){if(!$("reader").classList.contains("on"))padLaunch()},1400);
 setTimeout(layoutMap,400);try{document.fonts.ready.then(layoutMap)}catch(e){}
 
 
@@ -821,7 +823,7 @@ function openSec(i,silent){
   $("reader").classList.add("on");document.body.classList.add("lock");
   setTrack(i);
   var cc=$("cc");
-  function go(){fill(i);cc.classList.remove("out");cc.classList.remove("in");void cc.offsetWidth;cc.classList.add("in");$("rb").scrollTop=0;nav();busy=false;if(!S[i].story&&!S[i].quiz)setTimeout(function(){if(cur==i)markDone(i)},900)}
+  function go(){fill(i);cc.classList.remove("out");cc.classList.remove("in");void cc.offsetWidth;cc.classList.add("in");$("rb").scrollTop=0;nav();busy=false;if(!S[i].story&&!S[i].quiz)setTimeout(function(){if(cur==i)markDone(i);else if(!isDone(i))say("مررت بسرعة ولم تُحسب هذه الفقرة كمقروءة، ارجع لها واقرأها كاملة.","think",4600)},900)}
   if(first||RM){go()}else{busy=true;cc.classList.add("out");tone([440+i*30]);setTimeout(go,230)}
   tone([587,784]);
 }
@@ -842,7 +844,7 @@ $("rn2").onclick=function(){
 function closeReader(){
   var last=cur;$("reader").classList.remove("on");document.body.classList.remove("lock");cur=-1;
   var all=done.length>=8&&!launched;
-  if(all){hopAt=S.length;hopDock();padUpd();setTimeout(function(){try{$("pad").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})}catch(e){}},120);setTimeout(function(){say("الصاروخ جاهز على المنصة. اضغط عليه ليقلع!","point",5200)},900)}
+  if(all){hopAt=S.length;hopDock();padUpd();setTimeout(function(){try{$("pad").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})}catch(e){}},120);setTimeout(function(){say("اكتملت الرحلة! الصاروخ ينطلق الآن...","point",4200)},900);setTimeout(padLaunch,1600)}
   else if(last>=0)setTimeout(function(){hopTo(last).then(function(){setTimeout(rFlush,500)})},350);
   else setTimeout(rFlush,500);
   $("trk").innerHTML="";
@@ -913,7 +915,7 @@ function showPlay(){
   clearAll();if(hopEl){hopEl.style.visibility="";hopDock()}var L=$("launch");L.classList.remove("on","fly");L.onclick=null;document.body.classList.remove("lock");
   if(done.length>=8&&won&&!st(K+"f")){st(K+"f",1);setTimeout(celebrate,300)}else openGame();
 }
-$("gmo").onclick=function(){openGame()};
+$("gmo").onclick=function(){if(!launched)return;openGame()};
 function gameTags(){}
 
 /* ---------- game: the rocket catches honest words ---------- */
