@@ -120,7 +120,7 @@ header .val b{color:var(--em)}
 /* counter */
 .count{margin:18px 0 6px;text-align:center;font-weight:900;font-size:17px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.bar{height:10px;border-radius:99px;background:#25246f14;overflow:hidden;margin:0 6px}
+.bar{height:10px;border-radius:99px;background:#25246f14;overflow:hidden;margin:14px 6px 0}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#25246F,#268CB5,#8ED3F2);transition:width .7s cubic-bezier(.3,1,.4,1)}
 .dots{display:flex;justify-content:center;gap:9px;margin:12px 0 0}
 .dots i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--c);opacity:.5;transition:all .4s}
@@ -153,7 +153,7 @@ header .val b{color:var(--em)}
 .gmb .gi{flex:0 0 58px;height:58px}.gmb .gi img{width:100%;height:100%;object-fit:contain}
 .gmb .gt{flex:1;min-width:0}.gmb .gt b{display:block;font-size:18px;line-height:1.3}.gmb .gt small{font-weight:700;font-size:14px;color:#4b4b72}
 .gmb .bt{min-width:0;padding:9px 20px;font-size:16px}
-.gmb.lk{opacity:.55;filter:grayscale(.6)}.gmb.lk .bt{background:#9aa3b8!important;box-shadow:none!important;pointer-events:none;cursor:default}
+.gmb.lk{opacity:.55;filter:grayscale(.6);cursor:pointer}.gmb.lk .bt{background:#9aa3b8!important;box-shadow:none!important;pointer-events:none;cursor:default}
 .shr{margin:22px 0 0;padding:16px;text-align:center;border-radius:22px;border:2px dashed #2178B566;background:#ffffffaa}
 .shr p{margin:0 0 10px;font-weight:800;font-size:16px}
 .shr a,.shr button{display:inline-block;margin:4px;border:0;border-radius:14px;padding:9px 20px;font-weight:800;font-size:15.5px;text-decoration:none;color:#fff;background:var(--em)}
@@ -525,7 +525,7 @@ body.lock #rsw,body.lock #rsm{display:none}
 <div class="dots" id="dots" aria-hidden="true"></div>
 
 <div id="map"><svg id="route" aria-hidden="true"></svg><div id="grid"></div>
-  <div id="pad"><svg viewBox="0 0 250 86" aria-hidden="true"><ellipse cx="125" cy="60" rx="118" ry="21" fill="#25246F" opacity=".14"/><ellipse cx="125" cy="50" rx="108" ry="22" fill="#25246F"/><ellipse cx="125" cy="40" rx="108" ry="22" fill="#E4E9F8" stroke="#25246F" stroke-width="3.5"/><ellipse cx="125" cy="40" rx="72" ry="13" fill="none" stroke="#7CC8EC" stroke-width="5"/><ellipse cx="125" cy="40" rx="72" ry="13" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="7 9"/><g fill="#F6C945" stroke="#25246F" stroke-width="2"><circle cx="30" cy="48" r="4.5"/><circle cx="60" cy="58" r="4.5"/><circle cx="125" cy="62" r="4.5"/><circle cx="190" cy="58" r="4.5"/><circle cx="220" cy="48" r="4.5"/></g></svg><button id="padgo" type="button">تفتح بعد الكواكب الثمانية</button></div></div>
+  <div id="pad"><svg viewBox="0 0 250 86" aria-hidden="true"><ellipse cx="125" cy="60" rx="118" ry="21" fill="#25246F" opacity=".14"/><ellipse cx="125" cy="50" rx="108" ry="22" fill="#25246F"/><ellipse cx="125" cy="40" rx="108" ry="22" fill="#E4E9F8" stroke="#25246F" stroke-width="3.5"/><ellipse cx="125" cy="40" rx="72" ry="13" fill="none" stroke="#7CC8EC" stroke-width="5"/><ellipse cx="125" cy="40" rx="72" ry="13" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="7 9"/><g fill="#F6C945" stroke="#25246F" stroke-width="2"><circle cx="30" cy="48" r="4.5"/><circle cx="60" cy="58" r="4.5"/><circle cx="125" cy="62" r="4.5"/><circle cx="190" cy="58" r="4.5"/><circle cx="220" cy="48" r="4.5"/></g></svg><button id="padgo" type="button">لم يزر الصاروخ الكواكب الثمانية بعد</button></div></div>
   <div id="cap" aria-live="polite"></div>
 
 <div class="gmb"><div class="gi"><img data-b="game" alt=""></div><div class="gt"><b>هيا نلعب</b><small id="gmsub">العب، واجمع نجوم الصدق</small></div><button class="bt" id="gmo" type="button">العب الآن</button></div>
@@ -721,7 +721,7 @@ function padLaunch(){
     if(k<1)requestAnimationFrame(f);else{hopEl.classList.remove("sh");hopBusy=false;toLaunch()}
   })(t0);
 }
-function padUpd(){var r=done.length>=8;$("pad").classList.toggle("ready",r);$("padgo").textContent=r?"الصاروخ يستعد للإقلاع...":"تفتح بعد الكواكب الثمانية";$("padgo").style.display=launched?"none":"";$("gmo").textContent=st(K+"pl")?"العب مجددًا":"العب الآن";var gb=document.querySelector(".gmb");if(gb)gb.classList.toggle("lk",!launched);$("gmo").disabled=!launched;var gs=$("gmsub");if(gs)gs.textContent=launched?"العب، واجمع نجوم الصدق":"أكمل الكواكب الثمانية لفتح اللعبة"}
+function padUpd(){var r=done.length>=8;$("pad").classList.toggle("ready",r);$("padgo").textContent=r?"الصاروخ يستعد للإقلاع...":"لم يزر الصاروخ الكواكب الثمانية بعد";$("padgo").style.display=launched?"none":"";$("gmo").textContent=st(K+"pl")?"العب مجددًا":"العب الآن";var gb=document.querySelector(".gmb");if(gb)gb.classList.toggle("lk",!launched);$("gmo").disabled=!launched;var gs=$("gmsub");if(gs)gs.textContent=launched?"العب، واجمع نجوم الصدق":"أكمل الكواكب الثمانية لفتح اللعبة"}
 function hopTo(el){
   var idx=typeof el==="number"?el:QA(".h").indexOf(el);el=idx>=S.length?$("pad"):QA(".h")[idx];
   return new Promise(function(res){
@@ -923,6 +923,7 @@ function showPlay(){
   if(done.length>=8&&won&&!st(K+"f")){st(K+"f",1);setTimeout(celebrate,300)}else openGame();
 }
 $("gmo").onclick=function(){if(!launched)return;openGame()};
+(function(){var gb=document.querySelector(".gmb");if(gb)gb.addEventListener("click",function(){if(!launched)say("لازم تكمل رحلتك بين الكواكب الثمانية أول، وبعدها تقدر تلعب!","point",4200)})})();
 function gameTags(){}
 
 /* ---------- game: the rocket catches honest words ---------- */
