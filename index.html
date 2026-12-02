@@ -577,7 +577,8 @@ body.lock #rsw,body.lock #rsm{display:none}
     <div id="cw"><img id="cim" alt="شهادة تقدير"><div class="ct"><button class="bt" id="sv" type="button">حفظ الشهادة كصورة</button><button class="bt sec" id="ed" type="button">تعديل الاسم</button></div><p>إن لم تُحفظ الشهادة، اضغط مطولًا على الصورة واختر «حفظ الصورة».</p>
 <button class="bt" id="c2b" type="button" style="width:100%;margin-top:12px">شهادة لابنك/ابنتك الآخر</button>
 <div id="c2p"><b>شهادة لابنك أو ابنتك الآخر</b><input id="n2" maxlength="40" placeholder="الاسم الكامل" autocomplete="off"><div class="gsel" id="g2"><button type="button" data-g="m">طالب</button><button type="button" data-g="f">طالبة</button></div><div class="er" id="e2"></div><div class="ct"><button class="bt" id="ok2" type="button">إنشاء</button><button class="bt sec" id="no2" type="button">إلغاء</button></div></div>
-<div id="c2w"><img id="cim2" alt="الشهادة الثانية"><div class="ct"><button class="bt" id="sv2" type="button">حفظ الشهادة الثانية</button></div></div>
+<div id="c2w"><img id="cim2" alt="الشهادة الثانية"><div class="ct"><button class="bt" id="sv2" type="button">حفظ الشهادة الثانية</button><button class="bt sec" id="ed2" type="button">تعديل الاسم</button></div></div>
+<button class="bt" id="svall" type="button" style="width:100%;margin-top:12px;display:none">حفظ كل الشهادات دفعة واحدة</button>
 <button class="bt sec" id="cc2" type="button" style="width:100%;margin-top:10px">إغلاق</button></div>
   </div>
 </div>
@@ -1064,7 +1065,7 @@ $("mc").onclick=closeCert;$("cc2").onclick=closeCert;
 $("mk").onclick=function(){
   var n=$("nm").value.trim().replace(/\s+/g," ");
   if(n.length<4||n.split(" ").length<2){$("nerr").textContent="اكتب الاسم الثنائي على الأقل";return}
-  $("nerr").textContent="";var ed=CERT&&CERT.e;CERT={n:n,e:ed?1:0,d:CERT&&CERT.d||Date.now()};st(K+"c",CERT);showCertImg();
+  $("nerr").textContent="";var ed=CERT&&CERT.e,xk=CERT&&CERT.x;CERT={n:n,e:ed?1:0,x:xk?1:0,d:CERT&&CERT.d||Date.now()};st(K+"c",CERT);showCertImg();
 };
 $("ed").onclick=function(){$("cin").style.display="block";$("cw").style.display="none";$("nm").value=CERT?CERT.n:"";if(CERT)CERT.e=1,CERT.x=1,st(K+"c",CERT)};
 function showCertImg(){
@@ -1077,16 +1078,19 @@ function showCertImg(){
 function dl(u,n){var a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove()}
 function show2(){
   var on=!!(CERT2&&CERT2.n);$("c2w").style.display=on?"block":"none";$("c2b").style.display=on?"none":"";
-  if(on){$("cim2").src=drawCert(CERT2.n,CERT2.g).toDataURL("image/png");$("sv2").onclick=function(){dl($("cim2").src,"شهادة-الإرشاد-الطلابي-2.png")}}
+  if(on){$("cim2").src=drawCert(CERT2.n,CERT2.g).toDataURL("image/png");$("sv2").onclick=function(){dl($("cim2").src,"شهادة-الإرشاد-الطلابي-2.png")};$("ed2").style.display=CERT2.x?"none":"block"}
+  $("svall").style.display=on?"block":"none";
 }
+$("svall").onclick=function(){dl($("cim").src,"شهادة-الإرشاد-الطلابي.png");setTimeout(function(){dl($("cim2").src,"شهادة-الإرشاد-الطلابي-2.png")},400)};
 var g2="";
 $("c2b").onclick=function(){$("c2p").classList.add("on");$("n2").focus();$("c2b").style.display="none"};
 QA("#g2 button").forEach(function(b){b.onclick=function(){g2=b.dataset.g;QA("#g2 button").forEach(function(o){o.classList.toggle("on",o===b)});$("e2").textContent=""}});
-$("no2").onclick=function(){$("c2p").classList.remove("on");$("c2b").style.display=""};
+$("no2").onclick=function(){$("c2p").classList.remove("on");if(CERT2&&CERT2.n){$("c2w").style.display="block";$("c2b").style.display="none"}else{$("c2b").style.display=""}};
+$("ed2").onclick=function(){$("c2p").classList.add("on");$("c2w").style.display="none";$("n2").value=CERT2?CERT2.n:"";g2=CERT2?CERT2.g:"";QA("#g2 button").forEach(function(o){o.classList.toggle("on",o.dataset.g===g2)});$("e2").textContent="";if(CERT2)CERT2.x=1,st(K+"c2",CERT2)};
 $("ok2").onclick=function(){var n=$("n2").value.trim().replace(/\s+/g," ");
   if(n.length<4||n.split(" ").length<2){$("e2").textContent="اكتب الاسم الثنائي على الأقل";return}
   if(!g2){$("e2").textContent="اختر طالب أو طالبة";return}
-  CERT2={n:n,g:g2};st(K+"c2",CERT2);$("c2p").classList.remove("on");show2();$("c2w").scrollIntoView({behavior:"smooth",block:"nearest"})};
+  var xk=CERT2&&CERT2.x;CERT2={n:n,g:g2,x:xk?1:0};st(K+"c2",CERT2);$("c2p").classList.remove("on");show2();$("c2w").scrollIntoView({behavior:"smooth",block:"nearest"})};
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function drawCert(name,gen){var gx=gen||G;function gg(a,b){return gx=="f"?b:a}
   var W=1600,H=1130,NV="#1B1A5E",cv=document.createElement("canvas");cv.width=W;cv.height=H;var c=cv.getContext("2d");c.direction="rtl";c.textAlign="center";c.textBaseline="alphabetic";
